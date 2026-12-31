@@ -1,0 +1,122 @@
+{
+  "when": "2026-12-31T04:39:11.531Z",
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "name": "planner loading: estimate aria-busy=true, status names Iris fee API, fee/receive shown as —",
+      "pass": true,
+      "detail": "{\"busy\":\"true\",\"status\":\"Reading Circle’s fee API for domain 6 → 26…\",\"rows\":[[\"You send\",\"100.00 USDC\"],[\"Protocol fee (Fast)\",\"—\"],[\"Estimated receive on Arc\",\"—\"],[\"Circle attestation window (ref.)\",\"about 8 seconds\"]]}"
+    },
+    {
+      "name": "planner fee error (Fast): alert role, message, blank fee/receive, Retry button",
+      "pass": true,
+      "detail": "{\"busy\":\"false\",\"role\":\"alert\",\"title\":\"Fast fee unavailable\",\"text\":\"Circle Iris sandbox returned an error. Try again in a moment. Fast estimates stay blank until the fee API answers.\",\"rows\":[[\"You send\",\"100.00 USDC\"],[\"Protocol fee (Fast)\",\"—\"],[\"Estimated receive on Arc\",\"—\"],[\"Circle attestation window (ref.)\",\"about 8 seconds\"]],\"retry\":[\"Retry fee read\"]}"
+    },
+    {
+      "name": "planner Standard fallback during fee outage: 0 bps notice + full receive estimate",
+      "pass": true,
+      "detail": "{\"title\":\"Live fee API unavailable\",\"text\":\"Circle Iris sandbox returned an error. Try again in a moment. Standard estimates still use Circle’s documented 0 bps (free) rate for USDC.\",\"notice\":\"estimate-alert is-notice\",\"rows\":[[\"You send\",\"100.00 USDC\"],[\"Protocol fee (Standard, 0 bps)\",\"0.00 USDC\"],[\"Estimated receive on Arc\",\"100.00 USDC\"],[\"Circle attestation window (ref.)\",\"about 15–19 minutes\"]],\"rail\":[\"USDC on Base Sepolia · domain 6\",\"Standard · ~15–19 min\",\"USDC on Arc Testnet · domain 26\"]}"
+    },
+    {
+      "name": "planner recovers after Retry: alert clears, provenance shows live Iris /fees/6/26",
+      "pass": true,
+      "detail": "{\"alert\":false,\"provenance\":\"iris-api-sandbox.circle.com/v2/burn/USDC/fees/6/26\",\"rows\":[[\"You send\",\"100.00 USDC\"],[\"Protocol fee (Standard, 0 bps)\",\"0.00 USDC\"],[\"Estimated receive on Arc\",\"100.00 USDC\"],[\"Circle attestation window (ref.)\",\"about 15–19 minutes\"]]}"
+    },
+    {
+      "name": "planner Fast after recovery uses live 0.325 bps: fee 0.00325, receive 99.99675",
+      "pass": true,
+      "detail": "[[\"You send\",\"100.00 USDC\"],[\"Protocol fee (Fast, 0.325 bps)\",\"− 0.00325 USDC\"],[\"Estimated receive on Arc\",\"99.99675 USDC\"],[\"Circle attestation window (ref.)\",\"about 8 seconds\"]]"
+    },
+    {
+      "name": "planner rejects malformed fee payload (HTTP 200 {unexpected:true}) with clear alert and blank Fast estimate",
+      "pass": true,
+      "detail": "{\"hint\":\"CCTP domain 0 · chain ID 11155111\",\"title\":\"Fast fee unavailable\",\"text\":\"The fee service returned an unexpected payload. Fast estimates stay blank until the fee API answers.\",\"rows\":[[\"You send\",\"100.00 USDC\"],[\"Protocol fee (Fast)\",\"—\"],[\"Estimated receive on Arc\",\"—\"],[\"Circle attestation window (ref.)\",\"about 20 seconds\"]]}"
+    },
+    {
+      "name": "planner Ethereum Sepolia recovery: Fast 0.25 bps → fee 0.0025, receive 99.9975",
+      "pass": true,
+      "detail": "[[\"You send\",\"100.00 USDC\"],[\"Protocol fee (Fast, 0.25 bps)\",\"− 0.0025 USDC\"],[\"Estimated receive on Arc\",\"99.9975 USDC\"],[\"Circle attestation window (ref.)\",\"about 20 seconds\"]]"
+    },
+    {
+      "name": "planner error session: only the deliberate mocked 502 fee call logs a console error; no page errors",
+      "pass": true,
+      "detail": "[\"Failed to load resource: the server responded with a status of 502 (Bad Gateway)\"]"
+    },
+    {
+      "name": "tracker loading: aria-busy=true, 'Checking Circle Iris…', submit + sample disabled",
+      "pass": true,
+      "detail": "{\"busy\":\"true\",\"title\":\"Checking Circle Iris…\",\"text\":\"Querying Base, Ethereum, Arbitrum, and OP Sepolia on the sandbox.\",\"submitText\":\"Checking…\",\"submitDisabled\":true,\"sampleDisabled\":true}"
+    },
+    {
+      "name": "tracker API 502: error panel role=alert, message + 'Your input is unchanged', input preserved, Retry lookup",
+      "pass": true,
+      "detail": "{\"role\":\"alert\",\"title\":\"Circle Iris lookup failed\",\"text\":\"Circle Iris sandbox returned an error. Try again in a moment. Your input is unchanged.\",\"buttons\":[\"Retry lookup\"],\"input\":\"0x09ee1383a51180ab18d9dbddf65116daa38688c42d072b67dbc6e98c9c1711e9\",\"busy\":\"false\",\"submitDisabled\":false}"
+    },
+    {
+      "name": "tracker recovers after Retry lookup: live sample result, Complete + Sample transaction",
+      "pass": true,
+      "detail": "{\"head\":\"Complete Sample transaction\",\"title\":\"Attestation complete\"}"
+    },
+    {
+      "name": "tracker API 504 timeout envelope: error panel shows server timeout message, input preserved",
+      "pass": true,
+      "detail": "{\"title\":\"Circle Iris lookup failed\",\"text\":\"Circle Iris sandbox did not respond in time. Try again. Your input is unchanged.\",\"input\":\"0x1111111111111111111111111111111111111111111111111111111111111111\"}"
+    },
+    {
+      "name": "tracker rejects a mismatched payload kind (tx lookup answered with message payload)",
+      "pass": true,
+      "detail": "{\"title\":\"Circle Iris lookup failed\",\"text\":\"ArcRoute received a mismatched lookup response. Your input is unchanged.\"}"
+    },
+    {
+      "name": "tracker network failure: 'Could not reach the ArcRoute server' message with retry",
+      "pass": true,
+      "detail": "{\"title\":\"Circle Iris lookup failed\",\"text\":\"Could not reach the ArcRoute server. Check your connection and try again. Your input is unchanged.\"}"
+    },
+    {
+      "name": "tracker retry after outage resolves to a real terminal state (live success or live not-found), not an error",
+      "pass": true,
+      "detail": "{\"error\":false,\"notFound\":true,\"panel\":false}"
+    },
+    {
+      "name": "tracker error session: no uncaught page errors; only deliberate mocked failures logged console errors",
+      "pass": true,
+      "detail": "{\"consoleErrors\":[\"Failed to load resource: the server responded with a status of 502 (Bad Gateway)\",\"Failed to load resource: the server responded with a status of 504 (Gateway Timeout)\",\"Failed to load resource: net::ERR_FAILED\",\"Failed to load resource: the server responded with a status of 404 (Not Found)\"],\"pageErrors\":[]}"
+    },
+    {
+      "name": "Arc loading: aria-busy=true, Loading stamp, eth_chainId/eth_blockNumber text, no block yet",
+      "pass": true,
+      "detail": "{\"busy\":\"true\",\"stamp\":\"Loading\",\"title\":\"Reading Arc Testnet RPC…\",\"text\":\"Calling eth_chainId and eth_blockNumber server-side.\",\"hasBlock\":false}"
+    },
+    {
+      "name": "Arc initial 502: Unavailable stamp, error alert with message, Retry button, no fabricated block",
+      "pass": true,
+      "detail": "{\"busy\":\"false\",\"stamp\":\"Unavailable\",\"role\":\"alert\",\"title\":\"Could not read Arc Testnet\",\"text\":\"Arc RPC returned an error or an unexpected response. Try again.\",\"buttons\":[\"Retry\"],\"hasBlock\":false}"
+    },
+    {
+      "name": "Arc Retry after initial failure: Live stamp, chain ID 5042002, positive block, alert cleared",
+      "pass": true,
+      "detail": "{\"stamp\":\"Live\",\"block\":80165020,\"blockText\":\"80,165,020\",\"meta\":[[\"Chain ID\",\"5042002 (0x4cef52)\"],[\"Reading\",\"04:39:08 UTC\"],[\"Endpoint\",\"rpc.testnet.arc.io\"],[\"Refresh\",\"Manual only\"]],\"busy\":\"false\",\"alert\":false}"
+    },
+    {
+      "name": "Arc refreshing: stamp Refreshing, button disabled 'Refreshing…', aria-busy=true, last block still shown",
+      "pass": true,
+      "detail": "{\"stamp\":\"Refreshing\",\"button\":\"Refreshing…\",\"disabled\":true,\"busy\":\"true\",\"block\":\"80,165,020\"}"
+    },
+    {
+      "name": "Arc refresh failure → Stale: alert names failure + snapshot + failed time, keeps last good block/reading, offers Retry refresh",
+      "pass": true,
+      "detail": "{\"stamp\":\"Stale\",\"role\":\"alert\",\"title\":\"Refresh failed — showing last good reading\",\"text\":\"Arc RPC did not respond within 8 seconds. Try again. The snapshot below is from 04:39:08 UTC; the refresh failed at 04:39:10 UTC.\",\"block\":\"80,165,020\",\"reading\":\"04:39:08 UTC\",\"button\":\"Retry refresh\",\"disabled\":false,\"busy\":\"false\"}"
+    },
+    {
+      "name": "Arc Retry refresh recovers to Live with alert cleared, button back to Refresh, reading or block advanced",
+      "pass": true,
+      "detail": "{\"liveFirst\":{\"block\":80165020,\"meta\":[\"Reading\",\"04:39:08 UTC\"]},\"stale\":{\"block\":\"80,165,020\",\"reading\":\"04:39:08 UTC\"},\"recovered\":{\"stamp\":\"Live\",\"block\":80165025,\"reading\":\"04:39:11 UTC\",\"button\":\"Refresh\",\"busy\":\"false\"}}"
+    },
+    {
+      "name": "Arc state session: no uncaught page errors; only the deliberate mocked 502/504 logged console errors",
+      "pass": true,
+      "detail": "{\"consoleErrors\":[\"Failed to load resource: the server responded with a status of 502 (Bad Gateway)\",\"Failed to load resource: the server responded with a status of 504 (Gateway Timeout)\"],\"pageErrors\":[]}"
+    }
+  ]
+}

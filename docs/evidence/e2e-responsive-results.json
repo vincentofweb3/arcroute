@@ -1,0 +1,247 @@
+{
+  "when": "2026-12-31T04:37:53.912Z",
+  "passed": 48,
+  "failed": 0,
+  "results": [
+    {
+      "name": "first Tab reaches visible skip link with 3px focus ring",
+      "pass": true,
+      "detail": "{\"first\":{\"tag\":\"A\",\"id\":\"\",\"cls\":\"skip-link\",\"role\":null,\"text\":\"Skip to main content\",\"href\":\"#main-content\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(184, 66, 24)\",\"outlineOffset\":\"2px\",\"ringTarget\":\"skip-link\",\"rect\":{\"left\":12,\"top\":12,\"w\":184,\"h\":46}},\"skipBox\":{\"x\":12,\"y\":12,\"width\":183.640625,\"height\":45.578125}}"
+    },
+    {
+      "name": "Enter on skip link jumps to #main-content and moves focus to <main>",
+      "pass": true,
+      "detail": "{\"hash\":\"#main-content\",\"activeId\":\"main-content\",\"mainTop\":0}"
+    },
+    {
+      "name": "Tab order starts skip link → brand → nav → hero link → select → amount",
+      "pass": true,
+      "detail": "[\"A:skip-link:Skip to main conte\",\"A:brand:ArcRoute, back to \",\"A::Planner\",\"A::Route\",\"A::Tracker\",\"A::Arc notes\",\"A::Sources\",\"A:hero-jump:Already burned? Tr\",\"SELECT:source-chain:Base SepoliaEthere\",\"INPUT:amount:\"]"
+    },
+    {
+      "name": "all 21 tab stops show a solid ≥2px focus indicator",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "focus ring color is accent (light surfaces) or dark-card accent",
+      "pass": true,
+      "detail": "[\"rgb(184, 66, 24)\"]"
+    },
+    {
+      "name": "tab order includes the checked mode radio with ring on its card",
+      "pass": true,
+      "detail": "{\"cls\":\"mode-input\",\"ring\":\"mode-surface\",\"width\":\"3px\"}"
+    },
+    {
+      "name": "keyboard Enter on Tracker nav link updates hash and scrolls target into view",
+      "pass": true,
+      "detail": "{\"focusedNav\":\"Tracker\",\"navResult\":{\"hash\":\"#tracker\",\"trackerTop\":186,\"inView\":true}}"
+    },
+    {
+      "name": "keyboard-only tracker: ArrowRight switches mode, Tab moves to input, Enter submits, live pending result",
+      "pass": true,
+      "detail": "{\"switched\":{\"message\":true,\"label\":\"Circle message hash\"},\"kbPending\":\"Pending confirmation Attestation status only\"}"
+    },
+    {
+      "name": "Escape causes no unintended state change (no dialogs/menus exist) and focus stays in the form",
+      "pass": true,
+      "detail": "{\"panel\":true,\"value\":\"0x912f22a13e9ccb979b621500f6952b2afd6e75be7eadaed93fc2625fe11c52a2\",\"dialogs\":0,\"activeTag\":\"INPUT\"}"
+    },
+    {
+      "name": "Enter activates Load sample tx → live complete result",
+      "pass": true,
+      "detail": "Complete Sample transaction"
+    },
+    {
+      "name": "Enter keyboard activation refreshes Arc panel (live reading changes); dark-card focus ring is light accent",
+      "pass": true,
+      "detail": "{\"refreshRing\":{\"text\":\"Refresh\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(240, 163, 124)\"},\"arcReadingBefore\":\"04:37:29 UTC\",\"refreshedReading\":\"04:37:33 UTC\",\"refreshNeededRetry\":false}"
+    },
+    {
+      "name": "keyboard session: zero console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "keyboard session: zero uncaught errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "single h1, header/main/footer landmarks, labelled nav",
+      "pass": true,
+      "detail": "{\"header\":1,\"main\":1,\"footer\":1,\"navs\":[\"Primary\"]}"
+    },
+    {
+      "name": "heading hierarchy has no skipped levels",
+      "pass": true,
+      "detail": "h1 → h2 → h3 → h3 → h2 → h3 → h3 → h3 → h3 → h3 → h2 → h3 → h4 → h3 → h2 → h3 → h3 → h3 → h3 → h2 → h3 → h3 → h3 → h3"
+    },
+    {
+      "name": "no duplicate ids",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "every input/select is labelled",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "every button and link has an accessible name",
+      "pass": true,
+      "detail": "{\"buttons\":0,\"links\":0}"
+    },
+    {
+      "name": "external links: target=_blank, rel noopener noreferrer, announced new tab",
+      "pass": true,
+      "detail": "{\"count\":33,\"badExternal\":0}"
+    },
+    {
+      "name": "all same-page anchors resolve to existing ids",
+      "pass": true,
+      "detail": "{\"count\":8,\"brokenAnchors\":[]}"
+    },
+    {
+      "name": "no focusable elements inside aria-hidden containers",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "all SVGs are decorative (aria-hidden) or titled",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "comparison table wrapper is a labelled, focusable region",
+      "pass": true,
+      "detail": "{\"role\":\"region\",\"label\":\"Fast Transfer and Standard Transfer comparison\",\"tabindex\":\"0\"}"
+    },
+    {
+      "name": "viewport meta allows zoom (no maximum-scale/user-scalable=no)",
+      "pass": true,
+      "detail": "width=device-width, initial-scale=1"
+    },
+    {
+      "name": "skip link target exists and <main> is programmatically focusable",
+      "pass": true,
+      "detail": "{\"skipTargetExists\":true,\"mainFocusable\":\"-1\"}"
+    },
+    {
+      "name": "live regions exist for async status/errors",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "contrast: all 26 sampled text/background pairs meet WCAG AA",
+      "pass": true,
+      "detail": "[\"h1 15.14\",\"hero lede 10.12\",\"manifest dt 5.63\",\"manifest dd 10.12\",\"field hint 6.09\",\"field label 16.38\",\"estimate status 5.63\",\"provenance 5.63\",\"fine print 6.09\",\"compare table body 10.12\",\"step body 10.95\",\"source detail 5.79\",\"button primary 15.14\",\"stamp accent 6.15\",\"stamp ok 5.55\",\"result provenance 5.63\",\"Arc block 15.33\",\"Arc foot 8.08\",\"Arc link 8.57\",\"Arc meta dt 8.08\",\"Arc meta dd 15.33\",\"Arc Live stamp 9.52\",\"footer note 5.63\",\"mode card unselected meta 6.09\",\"mode card checked meta 9.88\",\"input placeholder 6.09\"]"
+    },
+    {
+      "name": "comparison table region is keyboard focusable with tabIndex 0",
+      "pass": true,
+      "detail": "{\"role\":\"region\",\"tabIndex\":0,\"canScroll\":false}"
+    },
+    {
+      "name": "390×844: no horizontal overflow on load",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"clientWidth\":390,\"offenders\":[]}"
+    },
+    {
+      "name": "390×844: primary controls ≥44×44 CSS px",
+      "pass": true,
+      "detail": "{\"count\":16,\"minW\":65,\"minH\":44}"
+    },
+    {
+      "name": "390×844: header keeps Planner/Tracker and hides secondary nav",
+      "pass": true,
+      "detail": "{\"brand\":117.984375,\"navItems\":[\"Planner\",\"Tracker\"]}"
+    },
+    {
+      "name": "390×844: no horizontal overflow after sample result renders",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"offenders\":[]}"
+    },
+    {
+      "name": "390×844 session: zero console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320px: no page-level horizontal scroll on load",
+      "pass": true,
+      "detail": "{\"scrollWidth\":320,\"clientWidth\":320,\"offenders\":[]}"
+    },
+    {
+      "name": "320px: primary controls ≥44×44 CSS px",
+      "pass": true,
+      "detail": "{\"count\":16,\"minW\":65,\"minH\":44}"
+    },
+    {
+      "name": "320px: brand and nav do not collide",
+      "pass": true,
+      "detail": "{\"navItems\":[\"Planner\",\"Tracker\"],\"brandRight\":134,\"navLeft\":170,\"headerWidth\":320}"
+    },
+    {
+      "name": "320px: comparison table scrolls inside its focusable region (keyboard arrows work), page itself does not overflow",
+      "pass": true,
+      "detail": "{\"tableState\":{\"clientWidth\":286,\"scrollWidth\":576,\"scrollLeft\":0,\"pageOverflow\":false},\"tableAfter\":{\"scrollLeft\":80,\"outline\":\"solid\",\"outlineWidth\":\"3px\"}}"
+    },
+    {
+      "name": "320px: no horizontal overflow after sample result renders",
+      "pass": true,
+      "detail": "{\"scrollWidth\":320,\"offenders\":[]}"
+    },
+    {
+      "name": "320px: Arc panel block number fits inside card",
+      "pass": true,
+      "detail": "{\"cardLeft\":16,\"cardRight\":304,\"blockRight\":285,\"blockFont\":\"30.4px\"}"
+    },
+    {
+      "name": "320px session: zero console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "200% zoom equivalent (720×450): no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":720,\"clientWidth\":720,\"offenders\":[]}"
+    },
+    {
+      "name": "200% zoom equivalent: layout collapses to one column, secondary nav hidden, planner present",
+      "pass": true,
+      "detail": "{\"heroColumns\":1,\"navSecondaryHidden\":true,\"plannerVisible\":true,\"h1Size\":\"38.48px\"}"
+    },
+    {
+      "name": "200% zoom equivalent session: zero console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "200% text size (1440×900): no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"clientWidth\":1440,\"offenders\":[]}"
+    },
+    {
+      "name": "200% text size: root text actually doubles (16px → 32px)",
+      "pass": true,
+      "detail": "{\"bodyFont\":\"32px\",\"h1Size\":\"76.96px\",\"h1Right\":616,\"viewport\":1440}"
+    },
+    {
+      "name": "200% text size (390×844): no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"clientWidth\":390,\"offenders\":[]}"
+    },
+    {
+      "name": "200% text size (390×844): header brand and nav stay within viewport, side by side or wrapped without overlap",
+      "pass": true,
+      "detail": "{\"brand\":{\"left\":32,\"right\":240,\"top\":11,\"bottom\":99},\"nav\":{\"left\":32,\"right\":300,\"top\":115,\"bottom\":203},\"sameRow\":false,\"wrapped\":true,\"withinViewport\":true,\"brandText\":\"ArcRoute\",\"brandSize\":\"37.76px\"}"
+    },
+    {
+      "name": "prefers-reduced-motion: transitions suppressed, smooth scroll off, no looping animations exist",
+      "pass": true,
+      "detail": "{\"transitionDuration\":\"1e-05s\",\"htmlScrollBehavior\":\"auto\",\"animatedElements\":0,\"prefersReduced\":true}"
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "when": "2026-12-31T04:35:29.874Z",
+  "passed": 95,
+  "failed": 0,
+  "results": [
+    {
+      "name": "initial source Base Sepolia default",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial amount 100",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial Fast mode checked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial send 100.00 USDC",
+      "pass": true,
+      "detail": "100.00 USDC"
+    },
+    {
+      "name": "initial fee row label includes Fast, 0.325 bps",
+      "pass": true,
+      "detail": "Protocol fee (Fast, 0.325 bps)"
+    },
+    {
+      "name": "initial fee 0.00325 USDC",
+      "pass": true,
+      "detail": "− 0.00325 USDC"
+    },
+    {
+      "name": "initial receive 99.99675 USDC",
+      "pass": true,
+      "detail": "99.99675 USDC"
+    },
+    {
+      "name": "initial window about 8 seconds",
+      "pass": true,
+      "detail": "about 8 seconds"
+    },
+    {
+      "name": "status names Iris sandbox + UTC",
+      "pass": true,
+      "detail": "Fee rate read from Iris sandbox at 04:35:02 UTC. How Circle sets fees (opens in a new tab)"
+    },
+    {
+      "name": "provenance shows live fees URL",
+      "pass": true,
+      "detail": "iris-api-sandbox.circle.com/v2/burn/USDC/fees/6/26 · Fast rate 0.325 bps (0.00325%)"
+    },
+    {
+      "name": "provenance shows 0.325 bps (0.00325%)",
+      "pass": true,
+      "detail": "iris-api-sandbox.circle.com/v2/burn/USDC/fees/6/26 · Fast rate 0.325 bps (0.00325%)"
+    },
+    {
+      "name": "rail shows Burn on Base Sepolia",
+      "pass": true,
+      "detail": "USDC on Base Sepolia · domain 6"
+    },
+    {
+      "name": "rail shows Fast attest",
+      "pass": true,
+      "detail": "Fast · ~8 s ref."
+    },
+    {
+      "name": "rail shows Mint on Arc",
+      "pass": true,
+      "detail": "USDC on Arc Testnet · domain 26"
+    },
+    {
+      "name": "font families resolve to Fontsource",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all font faces loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 1440",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "page title + lang + description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Arc panel Live stamp",
+      "pass": true,
+      "detail": "Live"
+    },
+    {
+      "name": "Arc chain ID 5042002 (0x4cef52)",
+      "pass": true,
+      "detail": "[[\"Chain ID\",\"5042002 (0x4cef52)\"],[\"Reading\",\"04:35:08 UTC\"],[\"Endpoint\",\"rpc.testnet.arc.io\"],[\"Refresh\",\"Manual only\"]]"
+    },
+    {
+      "name": "Arc endpoint is official testnet RPC",
+      "pass": true,
+      "detail": "[[\"Chain ID\",\"5042002 (0x4cef52)\"],[\"Reading\",\"04:35:08 UTC\"],[\"Endpoint\",\"rpc.testnet.arc.io\"],[\"Refresh\",\"Manual only\"]]"
+    },
+    {
+      "name": "Arc block is a positive integer",
+      "pass": true,
+      "detail": "80164539"
+    },
+    {
+      "name": "Ethereum Sepolia hint domain 0 / chain 11155111",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Ethereum fee label 0.25 bps",
+      "pass": true,
+      "detail": "Protocol fee (Fast, 0.25 bps)"
+    },
+    {
+      "name": "Ethereum fee 0.0025 on 100",
+      "pass": true,
+      "detail": "− 0.0025 USDC"
+    },
+    {
+      "name": "Ethereum receive 99.9975",
+      "pass": true,
+      "detail": "99.9975 USDC"
+    },
+    {
+      "name": "Ethereum window about 20 seconds",
+      "pass": true,
+      "detail": "about 20 seconds"
+    },
+    {
+      "name": "Ethereum rail ~20 s",
+      "pass": true,
+      "detail": "Fast · ~20 s ref."
+    },
+    {
+      "name": "0.03 USDC at 0.25 bps fee rounds up to 0.000001",
+      "pass": true,
+      "detail": "− 0.000001 USDC"
+    },
+    {
+      "name": "0.03 USDC receive 0.029999",
+      "pass": true,
+      "detail": "0.029999 USDC"
+    },
+    {
+      "name": "Standard mode checked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Standard fee row 0 bps",
+      "pass": true,
+      "detail": "Protocol fee (Standard, 0 bps)"
+    },
+    {
+      "name": "Standard fee shows 0.00 USDC",
+      "pass": true,
+      "detail": "0.00 USDC"
+    },
+    {
+      "name": "Standard receive equals send 0.03",
+      "pass": true,
+      "detail": "0.03 USDC"
+    },
+    {
+      "name": "Standard window 15–19 minutes",
+      "pass": true,
+      "detail": "about 15–19 minutes"
+    },
+    {
+      "name": "Standard rail label",
+      "pass": true,
+      "detail": "Standard · ~15–19 min"
+    },
+    {
+      "name": "0.03 USDC at 0.325 bps fee rounds up to 0.000001",
+      "pass": true,
+      "detail": "− 0.000001 USDC"
+    },
+    {
+      "name": "0.03 USDC at 0.325 bps receive 0.029999",
+      "pass": true,
+      "detail": "0.029999 USDC"
+    },
+    {
+      "name": "invalid amount \"\" → \"Enter an amount to plan.\"",
+      "pass": true,
+      "detail": "Enter an amount to plan."
+    },
+    {
+      "name": "invalid amount \"\" clears fee + receive",
+      "pass": true,
+      "detail": "— / —"
+    },
+    {
+      "name": "invalid amount \"abc\" → \"Use digits and a decimal point only\"",
+      "pass": true,
+      "detail": "Use digits and a decimal point only — no commas, symbols, or spaces."
+    },
+    {
+      "name": "invalid amount \"abc\" clears fee + receive",
+      "pass": true,
+      "detail": "— / —"
+    },
+    {
+      "name": "invalid amount \"1,000\" → \"Use digits and a decimal point only\"",
+      "pass": true,
+      "detail": "Use digits and a decimal point only — no commas, symbols, or spaces."
+    },
+    {
+      "name": "invalid amount \"1,000\" clears fee + receive",
+      "pass": true,
+      "detail": "— / —"
+    },
+    {
+      "name": "invalid amount \"0\" → \"Amount must be greater than 0.\"",
+      "pass": true,
+      "detail": "Amount must be greater than 0."
+    },
+    {
+      "name": "invalid amount \"0\" clears fee + receive",
+      "pass": true,
+      "detail": "— / —"
+    },
+    {
+      "name": "invalid amount \"-5\" → \"Amount must be greater than 0.\"",
+      "pass": true,
+      "detail": "Amount must be greater than 0."
+    },
+    {
+      "name": "invalid amount \"-5\" clears fee + receive",
+      "pass": true,
+      "detail": "— / —"
+    },
+    {
+      "name": "invalid amount \"1.1234567\" → \"USDC uses 6 decimal places\"",
+      "pass": true,
+      "detail": "USDC uses 6 decimal places. Remove the extra digits."
+    },
+    {
+      "name": "invalid amount \"1.1234567\" clears fee + receive",
+      "pass": true,
+      "detail": "— / —"
+    },
+    {
+      "name": "invalid amount \"1000000.01\" → \"Enter 1,000,000 USDC or less\"",
+      "pass": true,
+      "detail": "Enter 1,000,000 USDC or less for this planner."
+    },
+    {
+      "name": "invalid amount \"1000000.01\" clears fee + receive",
+      "pass": true,
+      "detail": "— / —"
+    },
+    {
+      "name": "leading-dot decimal .5 valid → 0.50 USDC",
+      "pass": true,
+      "detail": "0.50 USDC"
+    },
+    {
+      "name": "max 1,000,000 valid → fee 32.50 USDC",
+      "pass": true,
+      "detail": "− 32.50 USDC"
+    },
+    {
+      "name": "max 1,000,000 receive 999,967.50",
+      "pass": true,
+      "detail": "999,967.50 USDC"
+    },
+    {
+      "name": "empty amount initial error + blank estimate",
+      "pass": true,
+      "detail": "—"
+    },
+    {
+      "name": "source Arbitrum Sepolia: metadata + rate 0.325 bps + window about 8 seconds",
+      "pass": true,
+      "detail": "Arbitrum Sepolia | CCTP domain 3 · chain ID 421614 | Protocol fee (Fast, 0.325 bps) − 0.00325 USDC | 100.00 USDC | USDC on Arbitrum Sepolia · domain 3"
+    },
+    {
+      "name": "source OP Sepolia: metadata + rate 0.325 bps + window about 8 seconds",
+      "pass": true,
+      "detail": "OP Sepolia | CCTP domain 2 · chain ID 11155420 | Protocol fee (Fast, 0.325 bps) − 0.00325 USDC | 100.00 USDC | USDC on OP Sepolia · domain 2"
+    },
+    {
+      "name": "source Ethereum Sepolia: metadata + rate 0.25 bps + window about 20 seconds",
+      "pass": true,
+      "detail": "Ethereum Sepolia | CCTP domain 0 · chain ID 11155111 | Protocol fee (Fast, 0.25 bps) − 0.0025 USDC | 100.00 USDC | USDC on Ethereum Sepolia · domain 0"
+    },
+    {
+      "name": "source Base Sepolia: metadata + rate 0.325 bps + window about 8 seconds",
+      "pass": true,
+      "detail": "Base Sepolia | CCTP domain 6 · chain ID 84532 | Protocol fee (Fast, 0.325 bps) − 0.00325 USDC | 100.00 USDC | USDC on Base Sepolia · domain 6"
+    },
+    {
+      "name": "ArrowRight moves Fast → Standard and keeps focus",
+      "pass": true,
+      "detail": "{\"standard\":true,\"focusValue\":\"standard\"}"
+    },
+    {
+      "name": "ArrowLeft moves Standard → Fast",
+      "pass": true,
+      "detail": "{\"fast\":true,\"focusValue\":\"fast\"}"
+    },
+    {
+      "name": "tracker starts idle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "empty tracker submit → inline error",
+      "pass": true,
+      "detail": "{\"error\":\"Enter a transaction hash or message hash, or load the labelled sample transaction.\",\"invalid\":\"true\",\"desc\":\"tracker-hint tracker-hash-error\"}"
+    },
+    {
+      "name": "invalid tracker hash 0x1234…",
+      "pass": true,
+      "detail": "Use exactly 64 hexadecimal characters after 0x (66 characters total)."
+    },
+    {
+      "name": "invalid tracker hash deadbeef…",
+      "pass": true,
+      "detail": "A hash starts with 0x. Add the 0x prefix and use 64 hex characters."
+    },
+    {
+      "name": "invalid tracker hash 0xgggggggggg…",
+      "pass": true,
+      "detail": "Use exactly 64 hexadecimal characters after 0x (66 characters total)."
+    },
+    {
+      "name": "sample lookup: Complete stamp + Sample transaction tag",
+      "pass": true,
+      "detail": "Complete Sample transaction"
+    },
+    {
+      "name": "sample lookup: Attestation complete title",
+      "pass": true,
+      "detail": "Attestation complete"
+    },
+    {
+      "name": "sample lookup: route Base Sepolia → Arc Testnet",
+      "pass": true,
+      "detail": "Base Sepolia → Arc Testnet"
+    },
+    {
+      "name": "sample lookup: amount 0.03 USDC",
+      "pass": true,
+      "detail": "0.03 USDC"
+    },
+    {
+      "name": "sample lookup: fee executed 0.000001 USDC",
+      "pass": true,
+      "detail": "0.000001 USDC"
+    },
+    {
+      "name": "sample lookup: max fee 0.000001 USDC",
+      "pass": true,
+      "detail": "0.000001 USDC"
+    },
+    {
+      "name": "sample lookup: attestation signed",
+      "pass": true,
+      "detail": "Signed · 0xcf2c5187…3c561b"
+    },
+    {
+      "name": "sample lookup: Arc mint tx shown",
+      "pass": true,
+      "detail": "0x32564a20…b471e9"
+    },
+    {
+      "name": "sample lookup: CCTP version v2",
+      "pass": true,
+      "detail": "v2"
+    },
+    {
+      "name": "sample lookup: source + mint + Iris links",
+      "pass": true,
+      "detail": "[{\"text\":\"View source tx (opens in a new tab)\",\"href\":\"https://base-sepolia.blockscout.com/tx/0x09ee1383a51180ab18d9dbddf65116daa38688c42d072b67dbc6e98c9c1711e9\"},{\"text\":\"View Arc mint tx (opens in a new tab)\",\"href\":\"https://explorer.testnet.arc.io/tx/0x32564a208228083e9b36098c726c84a55eee48301b41c88e65cd6476e8b471e9\"},{\"text\":\"Open Iris JSON (opens in a new tab)\",\"href\":\"https://iris-api-sandbox.circle.com/v2/messages/6?transactionHash=0x09ee1383a51180ab18d9dbddf65116daa38688c42d072b67dbc6e98c9c1711e9\"}]"
+    },
+    {
+      "name": "sample lookup: input filled with sample hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sample lookup: provenance shows Iris sandbox + UTC",
+      "pass": true,
+      "detail": "Iris sandbox · read 04:35:15 UTC"
+    },
+    {
+      "name": "switch to message mode resets to idle + relabels input",
+      "pass": true,
+      "detail": "Circle message hash"
+    },
+    {
+      "name": "pending message hash → Pending confirmation stamp",
+      "pass": true,
+      "detail": "Pending confirmation Attestation status only"
+    },
+    {
+      "name": "pending message hash → title + status",
+      "pass": true,
+      "detail": "Attestation is still pending / pending_confirmations"
+    },
+    {
+      "name": "pending message hash → attestation Not signed yet (not PENDING string)",
+      "pass": true,
+      "detail": "Not signed yet"
+    },
+    {
+      "name": "message result explains V1 status-only scope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "editing input after result resets to idle",
+      "pass": true,
+      "detail": "No lookup yet\n\nPaste a source transactio"
+    },
+    {
+      "name": "switch back to Source tx hash mode",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "zero tx hash → live not-found panel",
+      "pass": true,
+      "detail": "{\"title\":\"No CCTP message found\",\"text\":\"Circle Iris had no message for that transaction hash on the four supported testnet domains: Base, Ethereum, Arbitrum, and OP Sepolia.\",\"value\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"retry\":[\"Check again\"]}"
+    },
+    {
+      "name": "no automatic polling of Arc or fees over 3.2s idle",
+      "pass": true,
+      "detail": "arc 1→1, fees 7→7"
+    },
+    {
+      "name": "manual Refresh updates Arc reading while block is monotonic",
+      "pass": true,
+      "detail": "80164539 @ 04:35:08 UTC → 80164577 @ 04:35:27 UTC"
+    },
+    {
+      "name": "after refresh: Live stamp, idle aria-busy false, status announced",
+      "pass": true,
+      "detail": "Arc Testnet reading updated. Latest block 80,164,577, read at 04:35:27 UTC."
+    },
+    {
+      "name": "browser made no third-party requests (all data via server routes)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "happy paths (load, planner, sample lookup, pending message): zero console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "deliberate not-found lookup produced only the expected 404 network log",
+      "pass": true,
+      "detail": "{\"consoleAdded\":[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"],\"errorResponses\":[\"404 http://localhost:3000/api/cctp/attestation?type=tx&hash=0x0000000000000000000000000000000000000000000000000000000000000000\"]}"
+    },
+    {
+      "name": "core journey: zero uncaught page errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "core journey: zero failed network requests",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "consoleCheckpoints": {
+    "beforeSample": [],
+    "afterHappyPaths": [],
+    "errorResponsesBeforeNotFound": [],
+    "afterNotFound": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "errorResponsesAfterNotFound": [
+      "404 http://localhost:3000/api/cctp/attestation?type=tx&hash=0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  "errorResponses": [
+    "404 http://localhost:3000/api/cctp/attestation?type=tx&hash=0x0000000000000000000000000000000000000000000000000000000000000000"
+  ]
+}
