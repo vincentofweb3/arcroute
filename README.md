@@ -4,7 +4,9 @@
 
 ArcRoute plans a CCTP V2 route from four Sepolia testnets to Arc Testnet, prices the transfer from live Circle Iris sandbox fee rates, tracks a burn from source transaction hash to Arc mint, and reads Arc Testnet's chain ID and latest block from the official RPC. No wallet, no keys, no transactions, no accounts.
 
-Live at [localhost:3000](http://localhost:3000) after `npm run build && npm start` — no hosted deployment is included in this repository.
+**Live demo:** https://arcroute-three.vercel.app · **Source:** https://github.com/vincentofweb3/arcroute
+
+Run locally with `npm run build && npm start` → [localhost:3000](http://localhost:3000). No wallet, no keys, no transactions, no accounts.
 
 ![ArcRoute desktop hero with route planner](docs/evidence/01-desktop-1440.png)
 
@@ -17,7 +19,7 @@ Live at [localhost:3000](http://localhost:3000) after `npm run build && npm star
 | **Arc network panel** | Live Arc Testnet chain ID and latest block, manual Refresh, UTC reading time, endpoint and explorer link | Official Arc Testnet RPC `https://rpc.testnet.arc.io`: `eth_chainId` then `eth_blockNumber`, server-side via `/api/arc/network` | Initial failure shows "Unavailable" + Retry (no fabricated number). A failed refresh keeps the last good reading, labels it "Stale", shows both timestamps, and offers "Retry refresh". No automatic polling. |
 | **Route mechanics & Arc notes** | Burn/Attest/Mint explainer, Fast vs Standard comparison table, fee mechanics, Arc USDC gas and 18- vs 6-decimal native USDC | Explained from Circle and Arc documentation, every claim linked | Static content; a numbered source list with access dates appears on the page and in [docs/research.md](docs/research.md). |
 
-Out of scope by design: wallet connection, signing, private keys, real transfers, mainnet funds, CCTP Forwarding Service, upfront fee quotes, accounts, persistence, analytics, deployment.
+Out of scope by design: wallet connection, signing, private keys, real transfers, mainnet funds, CCTP Forwarding Service, upfront fee quotes, accounts, persistence, analytics.
 
 ## Quick start
 
@@ -144,6 +146,7 @@ Full commands, evidence table, and gaps: [docs/evidence/verification.md](docs/ev
 | Production build | `npm run build` | Pass — `/` static, 3 API routes dynamic |
 | Production server | `npm start` + Chromium/curl | Pass — HTTP 200; live APIs |
 | Dev server | `npm run dev -- -p 3001` | Pass — HTTP 200, page + fees API; no generated `AGENTS.md` |
+| Deployment | `vercel deploy --prod` → https://arcroute-three.vercel.app (GitHub: https://github.com/vincentofweb3/arcroute) | Pass — anonymous HTTP 200; live fees, Arc RPC and sample tracker APIs return 200; scripted Chromium check at 1440×900 and 390×844: 0 console errors, no overflow |
 | Core journey (Chromium 1440×900) | Scripted Playwright, 95 assertions | Pass — **95/95**, zero console errors on happy paths; the deliberate zero-hash not-found lookup produced only its expected 404 log |
 | States & failure paths (mocked 502/504/malformed/network) | Playwright route interception, 23 assertions | Pass — **23/23** |
 | Keyboard, a11y, contrast, responsive, zoom, reduced motion | Playwright, 48 assertions | Pass — **48/48** (1440×900, 390×844, 320×844, 720×450 200% zoom equivalent, 200% root text, reduced motion) |
@@ -190,7 +193,7 @@ All sources were accessed **2026-12-31**. The complete verification notes, chain
 ## Limitations and known gaps
 
 - **Public upstreams can be slow or unavailable.** The Arc Testnet RPC intermittently timed out on fresh connections from this environment (see the retry design above); one cold first request took 7.9 s while retries warmed a working connection. The UI handles this with loading, error + Retry, and Stale states, and never invents data.
-- **No deployment.** Everything here was verified against a local production server; no public URL, CrUX field data, or CDN behavior exists yet.
+- **Hosted on Vercel, no field data yet.** The live demo at https://arcroute-three.vercel.app was checked after deployment (home 200, fees/Arc/tracker APIs 200, live Chromium check at 1440×900 and 390×844 with zero console errors; screenshots `15`–`16`). Lighthouse lab numbers were measured on the local production build, not re-run on Vercel; the new deployment has no CrUX field data yet.
 - **Testnet only.** Source chains are the four Sepolia testnets listed; testnet timing is inferred from Circle's mainnet family averages and labelled as reference. Other CCTP chains are out of scope.
 - **Lighthouse mobile TBT is 480 ms and LCP 2.8 s** (Performance score 83) under Lighthouse's default 4× CPU slowdown and simulated slow 4G. Mobile LCP is above the 2.5 s "good" target and TBT is above 200 ms; CLS 0 is good. Desktop lab: LCP 0.7 s, TBT 80 ms, CLS 0.04 (within the ≤ 0.1 "good" threshold, above zero, not further diagnosed). These are single lab observations, not a field p75 claim.
 - **No official hackathon rubric was supplied** with the task, so [docs/traceability.md](docs/traceability.md) maps the brief's requirements rather than an external event's scoring sheet. No submission, video, or pitch deck exists in this repository.

@@ -22,7 +22,8 @@
 | R14 | Performance measurement with Lighthouse CLI if runnable; record preset, conditions, LCP/CLS/TBT-or-INP lab values; explicitly no CrUX field data | Lighthouse 11.7.1 installed outside repo; one mobile + one desktop run | `docs/evidence/lighthouse-mobile.json`, `lighthouse-desktop.json`, verification.md | Single run per preset with full conditions/audits recorded; CrUX explicitly unavailable (local origin) | 1:55 | Implemented + verified |
 | R15 | `docs/evidence/verification.md`, `docs/readiness.md`, `docs/traceability.md`, `README.md` with screenshots/source links/limitations | Documentation set | `docs/**`, `README.md` | Files exist and reflect final runs; screenshots current (captured from final production build) | 2:00 | Implemented + verified |
 | R16 | Stop dev/prod servers; leave working tree clean (git repo/commit) | Git repository with initial commit, `.gitignore` excludes `node_modules`, `.next`, `*.tsbuildinfo` | `.gitignore`, working tree | `git status` clean after commit; ports 3000/3001 freed (recorded in verification.md) | — | Implemented + verified |
-| R17 | Constraints: work only in project dir; do not modify `~/.config/opencode`, skills, MCPs; no subagents; no paid services/secrets/wallet/transactions/deployment; minimal deps; read-only public data; `npm run dev` + build/start; load skills; Context7 before integration; one bounded visual pass; frozen direction; no questions; assumptions recorded | Process + dependency footprint | `package.json`, `docs/decisions.md`, `docs/spec.md` | Runtime deps: Next, React, React DOM, 2 Fontsource packages. No `.env`, keys, wallet libs. Assumptions in decisions.md; Context7 check in research.md; direction frozen after first pass. | — | Implemented + verified (see gaps for what cannot be verified from the repo alone) |
+| R17 | Constraints: work only in project dir; do not modify `~/.config/opencode`, skills, MCPs; no subagents; no paid services/secrets/wallet/transactions; minimal deps; read-only public data; `npm run dev` + build/start; load skills; Context7 before integration; one bounded visual pass; frozen direction; no questions; assumptions recorded. Deployment was out of scope for the initial brief and was requested later in R18. | Process + dependency footprint | `package.json`, `docs/decisions.md`, `docs/spec.md` | Runtime deps: Next, React, React DOM, 2 Fontsource packages. No `.env`, keys, wallet libs. Assumptions in decisions.md; Context7 check in research.md; direction frozen after first pass. | — | Implemented + verified (see gaps for what cannot be verified from the repo alone) |
+| R18 | Follow-up request: push to GitHub and provide a live link | Public GitHub repository + Vercel production deployment | `.gitignore`, `.vercel` ignored; `README.md` live links | `gh repo create` + `git push` → https://github.com/vincentofweb3/arcroute; `vercel deploy --prod` → https://arcroute-three.vercel.app; anonymous curl home/fees/Arc/tracker 200; scripted Chromium hosted smoke pass at 1440×900 and 390×844 with 0 console errors; screenshots `15`, `16`; `verification.md` §8 | — | Implemented + verified (hosted Lighthouse/full suite not re-run) |
 
 ## Part B — Evidence index
 
@@ -38,6 +39,7 @@
 | E8 | Lab performance + a11y/best-practices/SEO scores + conditions | R14 | Lighthouse JSON (one run per preset) | `docs/evidence/lighthouse-mobile.json`, `lighthouse-desktop.json`, run details in verification.md |
 | E9 | Sources, dates, verified registry, fee formula, agent-instruction note | R8, R10 | Research log | `docs/research.md`, README |
 | E10 | State/architecture/design direction and decisions | R8, R17 | Spec + decision log | `docs/spec.md`, `docs/decisions.md` |
+| E11 | Public GitHub repo and hosted Vercel deployment work anonymously; live fees/Arc/tracker on hosted URL; zero console errors in hosted smoke pass | R18 | curl + scripted Chromium + screenshots | `15-vercel-live-desktop.png`, `16-vercel-live-mobile-390.png`, `verification.md` §8 |
 
 ## Part C — Demo moment map
 
@@ -53,9 +55,8 @@
 
 | Gap | Requirement | Why unresolved | Impact | Cheapest fix | Est. hours |
 | --- | --- | --- | --- | --- | --- |
-| No deployed URL / hosted environment | R16 (deployment explicitly out of scope), reproducibility | Brief forbids deployment and paid services | P2 — demo is local only | Deploy to a free Next.js host, re-run Lighthouse/CrUX later | 1–2 h |
 | No official event rubric | R15 / readiness compliance items | No event page or rubric was provided | P1 for a real submission — cannot claim compliance against unknown criteria | Paste official criteria into traceability Part A | 0.5 h |
-| CrUX field data unavailable | R14 | localhost has no CrUX record; no public origin | P2 — lab metrics only | Measure after a public deployment | 0.5 h |
+| Hosted Lighthouse / full state matrix / CrUX not run on the Vercel URL | R18, R14 | Deployment happened after local verification; only an anonymous HTTP/API + desktop/390px smoke pass was run on the live URL | P2 — hosted behavior/performance beyond smoke is unmeasured | Run Lighthouse + full Playwright suite + CrUX/INP on https://arcroute-three.vercel.app | 1–2 h |
 | No cross-browser / screen-reader / real-device runs | R12 accessibility breadth | Only Chromium 1255 via Playwright and Lighthouse headless were available; no NVDA/VoiceOver/Safari/Firefox in this environment | P1 — some a11y/browser issues could remain | Run axe + NVDA/VoiceOver + Firefox/Safari on the deployed URL | 2–3 h |
 | WCAG 1.4.12 text-spacing override not exercised | R12 | Only 200% zoom equivalent and 200% root text were tested | P2 — low risk, fixed-rem layout | Inject the bookmarklet CSS and check reflow | 0.5 h |
 | Third-party API volatility | R2, R5–R7 | Iris sandbox fees/statuses and Arc RPC are live and can change or be temporarily unavailable; public Arc RPC was intermittently flaky from this network | P1 — live demo can hit an error state; the UI handles it visibly | Record a short demo video / use state screenshots as fallback; consider a second verified RPC endpoint if Circle/Arc publish one | 1–2 h |
@@ -68,9 +69,9 @@ No P0 gaps remain for the local, read-only scope in the brief.
 
 1. **Blocking compliance gaps:** none known for the stated scope; obtain the official rubric before any real submission.
 2. **P0 MVP path:** complete and verified locally.
-3. **High-weight scored criteria:** live planner/tracker/Arc panel and states are verified; the cheapest credibility lift is deploying to a public URL and re-running Lighthouse + CrUX.
+3. **High-weight scored criteria:** live planner/tracker/Arc panel and states are verified locally and smoke-verified on the live Vercel URL; remaining credibility work is re-running Lighthouse/Playwright on the hosted URL and collecting CrUX/INP after real traffic.
 4. **Test and verification:** add committed E2E specs and CI; cross-browser + screen-reader pass.
-5. **Submission deliverables:** README, verification, readiness, traceability, screenshots, JSON reports are present; video/pitch/deployed URL are not part of this brief.
+5. **Submission deliverables:** README, verification, readiness, traceability, screenshots, JSON reports, public GitHub repo and live URL are present; video, pitch deck and official submission details are not part of this brief.
 6. **Optional polish:** reduce mobile TBT; add 1.4.12 text-spacing check.
 
 ## Part F — Prohibited claims check
@@ -82,7 +83,7 @@ No P0 gaps remain for the local, read-only scope in the brief.
 
 ## Stage 8 exit check
 
-- Done — every requirement in the supplied brief appears in Part A (R1–R17).
+- Done — every requirement in the supplied brief appears in Part A (R1–R17), plus the user's follow-up push/deploy request as R18.
 - Done — every `Implemented + verified` entry traces to a real run, test, or artifact; the Lighthouse entry reflects one run per preset, not repeated medians.
 - Done — gaps recorded with impact and a cheapest-fix estimate.
 - Done — demo moments mapped with fallbacks; live-demo volatility called out.

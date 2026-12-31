@@ -1,6 +1,6 @@
 # Verification Report
 
-**Date of all runs:** 2026-12-31 (local system date). **Scope:** local production build served at `http://localhost:3000` from `/home/vincent/projects/arcroute`; dev server checked separately on port 3001. No hosted deployment exists; CrUX field data is therefore unavailable.
+**Date of all runs:** 2026-12-31 (local system date). **Scope:** local production build served at `http://localhost:3000` from `/home/vincent/projects/arcroute`; dev server checked separately on port 3001. Sections 1–7 describe that local verification. After it completed, the repository was pushed to GitHub and deployed to Vercel on the same day; §8 records the hosted check. At the time of the local Lighthouse runs no public origin existed; the hosted deployment now exists but still has no CrUX field data.
 
 **Environment:** Linux x86_64; Node **v22.23.4**; npm **10.9.9**; Next.js **16.5.3** (App Router, Turbopack); React **19.3.1**; TypeScript **5.9.3**; ESLint **9.39.5** (flat config); Vitest **5.1.2**; Chromium **1255** (`chrome-linux64/chrome`, headless `--no-sandbox --disable-dev-shm-usage`) driven by Playwright (library at `/home/vincent/.npm/_npx/2ca69c37ec51ffae/node_modules/playwright` and Playwright MCP); Lighthouse **11.7.1** installed temporarily in `/tmp/opencode/lighthouse-run` (outside the repository).
 
@@ -26,7 +26,7 @@
 | Performance (lab) | Lighthouse CLI 11.7.1, one mobile and one desktop run | **Pass with caveat** — Mobile Perf 83, LCP 2.8 s, CLS 0, TBT 480 ms; Desktop Perf 99, LCP 0.7 s, CLS 0.04, TBT 80 ms. Mobile TBT is above the 200 ms "good" target; no field/INP data | `docs/evidence/lighthouse-mobile.json`, `lighthouse-desktop.json`; §5 |
 | Slop scan | `node ~/.config/opencode/skills/product-craft/scripts/slop-scan.mjs /home/vincent/projects/arcroute --strict` | **Pass** — final output recorded in §6 (exit 0). One real `[high] looping-motion` hit found and fixed earlier by replacing the animated loading spinner with static loading text + stamp + `aria-busy` | §6 |
 | README / screenshots current | Manual cross-check of files, values and screenshot timestamps | **Pass** — 43 screenshots captured 05:35–05:37 from the final build; README values (72 tests, 95/23/48 assertions, Lighthouse numbers) match this report | `docs/evidence/`; `README.md` |
-| Deploy verification | — | **Not run (out of scope)** — brief forbids deployment/paid services; no hosted URL exists | — |
+| Deploy verification | `vercel deploy --prod`; public GitHub repo; curl + scripted Chromium against https://arcroute-three.vercel.app | **Pass** — see §8 (deployment occurred after the local verification above; hosted Lighthouse not re-run) | `15-vercel-live-desktop.png`, `16-vercel-live-mobile-390.png`; §8 |
 | Clean-clone demo | Fresh clone + install + start | **Not verified** — install was run in place, not from a fresh clone; `.gitignore` excludes `node_modules`, `.next`, `*.tsbuildinfo`; `README.md` documents prerequisites and commands | `.gitignore`; gap register in `docs/traceability.md` |
 
 **Production build route output (tail):**
@@ -133,7 +133,7 @@ CHROME_PATH=~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome \
 Interpretation, including failing sub-metrics:
 - **Mobile:** CLS 0 is good. **LCP 2.8 s is above the 2.5 s "good" threshold**, and TBT 480 ms (Lighthouse's lab responsiveness proxy) is well above the 200 ms "good" target; FCP 1.7 s and Speed Index 1.7 s are within "good". Weighted performance audits below 1: FCP 0.91, LCP 0.84, TBT 0.60. Other diagnostics under 0.9: render-blocking-resources (760 ms potential savings), unused JavaScript (53 KiB potential), main-thread work 3.4 s, max potential FID 0.28; six JS chunks total, largest 71 KiB, plus two variable font files (39 KiB JetBrains Mono, 29 KiB Instrument Sans).
 - **Desktop:** FCP 0.5 s, LCP 0.7 s, TBT 80 ms and Speed Index 0.5 s are good; CLS 0.04 is within the ≤ 0.1 "good" threshold but above zero. It was not further diagnosed; the `layout-shifts` audit produced no itemized culprits in the report, so any font-swap/hydration explanation would be a hypothesis, not a finding.
-- **INP / field data:** Lighthouse lab does not measure field INP. No CrUX field data exists for `localhost` and no public origin is deployed, so no p75 field claim is made. TBT is reported as the lab responsiveness signal. These are single synthetic runs under the stated conditions, not evidence of real-user p75.
+- **INP / field data:** Lighthouse lab does not measure field INP. No CrUX field data existed for `localhost` when these runs were made, and the later Vercel deployment has no field data yet, so no p75 field claim is made. TBT is reported as the lab responsiveness signal. These are single synthetic runs under the stated conditions, not evidence of real-user p75.
 - Raw reports: `docs/evidence/lighthouse-mobile.json`, `docs/evidence/lighthouse-desktop.json`.
 
 ## 6. Slop scan
@@ -151,7 +151,7 @@ Command: `node ~/.config/opencode/skills/product-craft/scripts/slop-scan.mjs /ho
 
 ## 7. Screenshot and artifact index (`docs/evidence/`)
 
-43 PNG screenshots (all captured from the final production build via scripted Chromium 1255, 05:35–05:37 local) and 5 JSON evidence files. Number `43` is intentionally unused (a discarded capture slot).
+43 local PNG screenshots from the final production build via scripted Chromium 1255 (05:35–05:37 local), 2 hosted-deployment screenshots (05:17 UTC), and 5 JSON evidence files. Number `43` is intentionally unused (a discarded capture slot).
 
 | Range / file | What it shows |
 | --- | --- |
@@ -169,6 +169,8 @@ Command: `node ~/.config/opencode/skills/product-craft/scripts/slop-scan.mjs /ho
 | `12-arc-notes.png` | Arc field notes section |
 | `13-method-sources.png` | Method and numbered sources section |
 | `14-mobile-390-full.png` | Full mobile page at 390×844 |
+| `15-vercel-live-desktop.png` | Hosted Vercel production URL: tracker sample Complete + Arc panel Live |
+| `16-vercel-live-mobile-390.png` | Hosted Vercel production URL at 390×844 after switching to viewport width |
 | `20`–`22-focus-*.png` | Skip-link, amount input, and mode-radio focus rings |
 | `23`–`27-mobile-390-*.png` | 390×844 hero, tracker idle, Arc panel, tracker sample result, sources |
 | `28`–`32-mobile-320-*.png` | 320×844 hero, table inside scroll region, tracker, sample result, Arc panel (note 320px Arc endpoint wraps) |
@@ -191,7 +193,22 @@ Command: `node ~/.config/opencode/skills/product-craft/scripts/slop-scan.mjs /ho
 
 MCP vs scripted distinction: the MCP tool was used for the live interaction pass in §4; deliberate failure injection (blocked/malformed API responses) was done in the scripted Playwright library because the MCP server here exposes no route-interception tool. Earlier exploratory MCP screenshots were superseded by the final-build captures listed above.
 
-## 8. Verified, failing/incomplete, not verified
+## 8. Hosted deployment verification (follow-up)
+
+After the local verification above, the user asked for the project to be pushed to GitHub and given a live URL. The initial "no deployment" constraint was superseded for that follow-up; no paid services or secrets were used (Vercel CLI was already authenticated on this machine).
+
+- **GitHub:** public repository https://github.com/vincentofweb3/arcroute, default branch `main`; commits `1bb55ea` (initial build), `9610dc0` (ignore `.vercel`), plus a documentation commit adding this section and the live links. Pushed with `gh repo create` / `git push`; first push attempt hit HTTP 408 and succeeded on retry.
+- **Vercel:** project `arcroute` under `vincentofweb3s-projects`; production deployment `dpl_AsVTvpiem5VD5ThwTUHtfviPaZbv`; production URL **https://arcroute-three.vercel.app**. CLI: cached `vercel@68.7.0`, `vercel deploy --prod --yes -p arcroute --create-if-missing` → exit 0.
+- **Anonymous HTTP checks (no auth, from this machine):**
+  - `GET /` → **200**, 94,365 bytes, `<title>ArcRoute — CCTP testnet preflight for Arc</title>`; security headers present (`X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; no `X-Powered-By`).
+  - `GET /api/cctp/fees?source=base-sepolia` → **200** in 1.62 s; `minimumFeeBps: 0.325` (Fast), `0` (Standard) for domain 6 → 26.
+  - `GET /api/arc/network` → **200** in 1.34 s; chain ID `5042002` (`0x4cef52`), block `80169521`; a later browser load showed block `80,169,569` at `05:17:02 UTC` and "Live".
+  - `GET /api/cctp/attestation?type=tx&hash=0x09ee1383…c9c1711e9` → **200** in 1.47 s; `kind: tx`, `status: complete`, `amountMicro: 30000`, fee executed `1`, mint tx present.
+  - `GET /api/cctp/attestation?type=message&hash=0x912f22a1…11c52a2` → **200**; `status: pending`, `rawStatus: pending_confirmations`.
+- **Browser check on the deployed URL (scripted Chromium 1255, 1440×900 then 390×844):** fonts loaded, title correct, planner status "Fee rate read from Iris sandbox at 05:17:02 UTC", Arc panel Live (`5042002 (0x4cef52)`, block `80,169,569`), page horizontal overflow `0` at both widths; clicking **Load sample tx** returned "Attestation complete" + "Sample transaction" (`.result-panel.is-ok`); **0 console errors, 0 page errors**; screenshots `docs/evidence/15-vercel-live-desktop.png` (tracker + Arc) and `16-vercel-live-mobile-390.png` (390px view).
+- **Not re-run on the hosted URL:** Lighthouse lab (numbers in §5 remain from the local production build), the mocked failure-state suite, the full responsive/keyboard/200%-zoom matrix, cross-browser/screen-reader checks, and CrUX/INP field measurement. The hosted URL was also not connected to automatic GitHub deployments; later doc commits are pushed to GitHub and the site was redeployed from the same tree.
+
+## 9. Verified, failing/incomplete, not verified
 
 ### Verified working
 - Read-only planner with four CCTP testnet sources, arc-aware live fee estimates, exact integer fee math, validation, loading/error/retry states, reference-estimate labelling and provenance.
@@ -201,6 +218,7 @@ MCP vs scripted distinction: the MCP tool was used for the live interaction pass
 - 72 unit tests, lint, typecheck, production build, production server, dev server, 95/95 core, 23/23 states, 48/48 responsive/keyboard/a11y assertions, MCP live pass, Lighthouse mobile/desktop, slop scan.
 - Keyboard path, focus visibility, labels, landmarks, heading hierarchy, contrast, 320px reflow, 200% zoom equivalent, 200% text, reduced motion.
 - Repository clean of secrets/keys; `.env.example` contains only comments; no wallet or transaction code.
+- Public GitHub repository and Vercel production deployment serving the app anonymously with live fees, Arc RPC and tracker data; hosted browser check passed with zero console errors at 1440×900 and 390×844 (§8).
 
 ### Failing or incomplete
 - **Mobile Lighthouse performance:** Perf 83; LCP 2.8 s (slightly over the 2.5 s "good" lab target) and TBT 480 ms (over 200 ms) under default mobile emulation with 4× CPU slowdown. Not optimized further; recorded as a known lab gap, not a field claim.
@@ -210,8 +228,8 @@ MCP vs scripted distinction: the MCP tool was used for the live interaction pass
 - **Lighthouse lab only, single run per preset:** no medians, no repeatability stats, no INP field measurement.
 
 ### Not verified and why it matters
-- **CrUX field data / real-user p75** — `localhost` has no CrUX record and no public deployment exists; lab numbers are not field evidence.
-- **Hosted deployment** — explicitly out of scope (no deployment, no paid services); production behavior behind a CDN/host is untested.
+- **CrUX field data / real-user p75** — `localhost` has no CrUX record, and the new Vercel deployment is too new/has no field data; lab numbers are not field evidence.
+- **Hosted performance and full hosted state matrix** — the Vercel URL received an anonymous HTTP/API check and a desktop + 390px Chromium smoke pass (§8), but Lighthouse, mocked failure states, keyboard/zoom/200%-text checks and cross-browser tests were not re-run against the hosted URL. Those results remain from the local production build.
 - **Clean-clone reproduction** — install/build/start were verified in the working directory, not from a freshly cloned repository; a newcomer could hit registry-mirror availability issues (e.g., some Lighthouse versions were unavailable in this environment).
 - **Screen readers and other browsers** — no NVDA/JAWS/VoiceOver, Firefox, Safari, WebKit, or real touch devices were available; only Chromium 1255 headless and Lighthouse's Chromium were tested. RTL/CJK localization was not tested.
 - **WCAG 1.4.12 text-spacing override** — 200% zoom equivalent and 200% root text were tested, but the bookmarklet-style line-height/letter-spacing/word-spacing override was not.

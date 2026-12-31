@@ -20,7 +20,7 @@
 | Responsive UI | 1440×900, 390×844, 320×844, 200% zoom equivalent, 200% text; no horizontal overflow | Scripted Chromium responsive suite 48/48; screenshots `01`, `14`, `23`–`39` | Covered in Chromium |
 | Accessibility | Keyboard path, skip link, visible focus, labels/names, headings, landmarks, live regions, contrast, reduced motion | Scripted static + focus + contrast checks; Lighthouse Accessibility 100 both presets | Covered; screen-reader/cross-browser not verified |
 | Product craft | Frozen five-line direction, hierarchy, honest copy, one icon set, no fake metrics, slop scan, fresh screenshots | Manual direction check; copy audit against `docs/research.md`; `slop-scan --strict`; visual review of final captures | Covered |
-| Deployment | Build succeeds in deployed environment | — | Not applicable: deployment explicitly out of scope; local production build passes |
+| Deployment | Build succeeds in deployed environment | Vercel production deploy (`vercel deploy --prod`); anonymous curl + scripted Chromium smoke pass | Covered |
 | Reproducibility | Clean checkout + documented steps reproduces the demo | In-place install/build/start/dev verified; fresh clone not exercised | Partial |
 
 ## Results report
@@ -39,7 +39,7 @@
 | Keyboard + accessibility check | Scripted keyboard/focus/contrast audit + Lighthouse a11y | pass | 21 tab stops with visible rings; Lighthouse Accessibility 100; no screen-reader run |
 | Slop scan (`product-craft` script) | `node ~/.config/opencode/skills/product-craft/scripts/slop-scan.mjs … --strict` | reviewed | High `looping-motion` fixed; final output and exit code recorded in `verification.md` §6 |
 | Performance lab | Lighthouse 11.7.1 mobile + desktop | pass with gaps | Mobile Perf 83, LCP 2.8 s, TBT 480 ms, CLS 0; Desktop Perf 99, LCP 0.7 s, TBT 80 ms, CLS 0.04; no CrUX data |
-| Deploy verification | — | not run | Out of scope by brief |
+| Deploy verification | `vercel deploy --prod --yes -p arcroute` + curl + scripted Chromium | pass | https://arcroute-three.vercel.app — home 200; fees/Arc/tracker APIs 200; 0 console errors at 1440×900 and 390×844; hosted Lighthouse not re-run |
 | Clean-clone demo | — | not run | Not exercised from a fresh clone |
 
 **Verified working:**
@@ -48,12 +48,13 @@
 - Tracker tx-hash (four domains) and message-hash lookups with Complete, Pending, Not-found, invalid, loading and API-error states; labelled real sample runs live.
 - Keyboard-only operation, skip link, visible focus, labels, landmarks, heading hierarchy, contrast, 320px reflow, 200% zoom equivalent, 200% text, reduced motion.
 - Honest content: all numbers live, sourced (14 primary sources, 2026-12-31) or labelled reference/sample; no invented logos, testimonials, audits, TVL or usage stats.
+- Hosted production deployment on Vercel (https://arcroute-three.vercel.app) and public GitHub repository (https://github.com/vincentofweb3/arcroute), both checked 2026-12-31.
 
 **Failing, and why:**
 - Nothing fails in the required local functional gates at final run. The mobile Lighthouse lab performance is below "good" on LCP (2.8 s) and TBT (480 ms) under default throttling; desktop CLS is 0.04 (within "good"). A real Arc RPC 502 caused one live stale episode (handled) and one transient 502 on an initial load during the first responsive run (rerun 48/48).
 
 **Not verified, and the risk:**
-- **No public deployment / CrUX field data:** field p75 Core Web Vitals and hosted behavior are unknown; risk that real mobile performance differs from lab.
+- **No CrUX field data / hosted Lighthouse yet:** field p75 Core Web Vitals on the new Vercel deployment are unknown, hosted Lighthouse was not re-run, and the live deployment was only smoke-tested at 1440×900 and 390×844; risk that hosted/mobile performance differs from the local lab numbers.
 - **No cross-browser, real-device or screen-reader testing:** Firefox/Safari, VoiceOver/NVDA/JAWS, and actual touch hardware could reveal issues Chromium headless does not. Medium risk for a demo; low-to-medium for submission polish.
 - **No clean-clone install test:** registry-mirror gaps blocked two Lighthouse versions here; a new environment could hit similar package availability issues. Low risk with the committed lockfile, but unproven.
 - **No official rubric or event constraints:** compliance, eligibility, and judging criteria cannot be claimed. High risk only for an actual submission, not for the technical demo.
@@ -82,7 +83,7 @@
 - **The single thing that must land:** "ArcRoute lets you see the route, fee, wait and live Arc state before you sign anything — and it tells the truth when upstream data is unavailable."
 
 **Pre-demo checklist (run before presenting):**
-- Deployment live and responding: not applicable — this repo is local-only; start `npm start` after `npm run build`.
+- Deployment live and responding: live at https://arcroute-three.vercel.app; for local fallback run `npm run build && npm start`; verify both respond before presenting.
 - RPC/API keys valid and rate-limit headroom: no keys exist; check that `rpc.testnet.arc.io` and `iris-api-sandbox.circle.com` are reachable from the demo network; allow up to 8 s for Arc retries.
 - Demo account or funded testnet wallet: not needed (read-only, no wallet).
 - Dependencies installed locally: `node_modules` present; Node ≥ 22.12.
@@ -114,12 +115,12 @@ Assessed against the brief (no external event requirements were provided). "N/A"
 | README: setup verified on a clean environment | Partial | Verified in-place, not from a fresh clone |
 | README: architecture explanation | Present | `README.md` Architecture section |
 | README: env var documentation | Present | `.env.example` explains no secrets are needed |
-| Screenshots / visual evidence | Present | 43 PNGs in `docs/evidence/` + Lighthouse JSON + E2E result JSON |
+| Screenshots / visual evidence | Present | 45 PNGs in `docs/evidence/` (43 local build + 2 hosted) + Lighthouse JSON + E2E result JSON |
 | Demo video within length limit | Not produced | Brief did not require a video; local walkthrough script above |
 | Pitch outline (problem, solution, how, why, ask) | Not produced as a separate file | Brief did not request a pitch deck; README + `docs/spec.md` cover problem/solution/architecture |
 | Slide deck | Not produced | Not requested |
-| Deployed URL live | Not applicable | Deployment explicitly out of scope; local production build only |
-| Repository accessible at required visibility | Not applicable yet | Local git repository initialized and committed; no remote configured |
+| Deployed URL live | Present | https://arcroute-three.vercel.app — Vercel production deployment, checked publicly on 2026-12-31 |
+| Repository accessible at required visibility | Present (public) | https://github.com/vincentofweb3/arcroute — public, `main` branch; pushed 2026-12-31 |
 | Submission form completed | Not applicable | No event form exists in this task |
 | Team and track fields | Not applicable | No event exists in this task |
 | Deadlines/timezone confirmed | Not applicable | No event exists in this task |
@@ -132,17 +133,17 @@ Assessed against the brief (no external event requirements were provided). "N/A"
 - **Why this and not the obvious alternative:** A bridge widget asks for a wallet before showing anything and often hides failure states; ArcRoute shows the fee, the estimate, the timing and the upstream state first, cites every source, and never fabricates a fallback number.
 - **Rubric criteria addressed:** No external rubric exists; the brief's requirements R1–R17 are mapped in `docs/traceability.md`.
 - **Built and verified in:** One working session on 2026-12-31; local scope with 72 unit tests, 95/23/48 browser assertions, Lighthouse lab runs, and recorded known gaps.
-- **What is next after the hackathon:** Deploy to a public origin and measure CrUX/INP, add committed Playwright specs + CI, cross-browser/screen-reader passes, exercise WCAG 1.4.12 text spacing, and evaluate a second RPC endpoint if Arc publishes one.
+- **What is next after the hackathon:** Measure CrUX/INP on the live deployment, re-run Lighthouse and the full browser suite against the hosted URL, connect automatic GitHub→Vercel deploys, add committed Playwright specs + CI, cross-browser/screen-reader passes, exercise WCAG 1.4.12 text spacing, and evaluate a second RPC endpoint if Arc publishes one.
 
 ## Submission preflight
 
-No submission is being made from this repository as delivered (no event details). When a real event is chosen, every item below must be run against the final deployed repo; none of the deployment/video/submission items have been claimed as done.
+No submission is being made from this repository as delivered (no event details). The public repo, live deployment, README and demo flow exist; a walkthrough video, pitch deck, submission form and any event-specific requirements do not. Video and submission items have not been claimed as done.
 
 | Preflight item | Status now |
 | --- | --- |
 | Every link in the form opens | N/A — no form exists |
-| Deployed URL loads clean from a fresh browser | Not run — no deployment |
-| Repo visibility as required | Not configured — no remote |
+| Deployed URL loads clean from a fresh browser | Verified 2026-12-31 — anonymous curl 200 + scripted Chromium smoke pass on https://arcroute-three.vercel.app (0 console errors) |
+| Repo visibility as required | Public at https://github.com/vincentofweb3/arcroute |
 | Video plays, unlisted/public, fits limit | Not produced |
 | README renders with no broken images/relative links | Verified only by local file existence; render on GitHub/GitLab not tested |
 | Screenshots current and free of fake proof | Verified — captured from final build |
@@ -158,7 +159,7 @@ No submission is being made from this repository as delivered (no event details)
 | --- | --- | --- | --- | --- |
 | 1 | Compliance | Every mandatory criterion met | Partial | Brief requirements R1–R17 covered; no official event rubric exists to check against |
 | 2 | Compliance | Eligibility, team size, tech requirements satisfied | N/A | No event supplied |
-| 3 | Compliance | Repo visibility and required files in place | Partial | Files in place; local git only, no remote/public visibility configured |
+| 3 | Compliance | Repo visibility and required files in place | Pass | Public GitHub repo https://github.com/vincentofweb3/arcroute; README + docs + evidence committed |
 | 4 | Functionality | Every primary journey works end to end | Pass | — |
 | 5 | Functionality | External failure paths handled visibly | Pass | Verified live + mocked; watch upstream volatility during live demos |
 | 6 | Quality | Build and tests pass with real output | Pass | 72 unit tests; lint/typecheck/build pass |
@@ -176,7 +177,7 @@ No submission is being made from this repository as delivered (no event details)
 | 18 | Demo | Rehearsed at least once, timed | Partial | Journeys exercised repeatedly; timed spoken rehearsal not performed |
 | 19 | Demo | Network fallback prepared | Pass | Screenshots of all states; stale behavior observed live |
 | 20 | Submission | All deliverables attached and correct | N/A | No submission exists |
-| 21 | Submission | All links verified live | Partial | Source URLs verified 2026-12-31; hosted repo links do not exist |
+| 21 | Submission | All links verified live | Partial | Source URLs, GitHub repo and Vercel URL verified 2026-12-31; rendered README links on GitHub and submission-form links do not exist yet |
 | 22 | Submission | Submitted before deadline, confirmation saved | N/A | No deadline/event |
 | 23 | Product craft | Five-line direction applied; sections each have a job | Pass | Frozen in `docs/spec.md`; warm-paper drafting manifest + arc motif |
 | 24 | Product craft | Primary journey inspected in real browser at 1440px and 390px | Pass | Core/responsive suites + screenshots + MCP pass |
@@ -193,11 +194,11 @@ No submission is being made from this repository as delivered (no event details)
 | --- | --- | --- | --- | --- | --- |
 | No official event rubric or submission requirements | High (for a real submission) | Yes, for any external event | Paste official criteria into `docs/traceability.md` and re-check | 0.5 | Project owner |
 | Mobile Lighthouse lab LCP 2.8 s / TBT 480 ms (Perf 83) | Medium | No | Profile main thread, trim client JS / preload critical font, re-measure; or accept with disclosure | 2–4 | Front-end owner |
-| No deployment / CrUX field data / INP | Medium | No for local demo; yes if event requires hosted URL | Deploy to a free host; run CrUX/lab again | 1–2 | Project owner |
-| No cross-browser, real-device, or screen-reader testing | Medium | No | Run Firefox/WebKit + NVDA/VoiceOver on deployed URL | 2–3 | QA |
-| E2E suites live outside repo; no CI | Medium | No | Add Playwright dev dependency/specs and a CI workflow | 2–3 | Front-end owner |
+| No CrUX field data; hosted Lighthouse/full browser suite not re-run | Medium | No | Run Lighthouse + full Playwright suite on the Vercel URL; revisit after real traffic accumulates | 1–2 | QA |
+| No cross-browser, real-device, or screen-reader testing | Medium | No | Run Firefox/WebKit + NVDA/VoiceOver on the live URL | 2–3 | QA |
+| E2E suites live outside repo; no CI; Vercel Git auto-deploy not connected | Medium | No | Add Playwright specs, CI workflow, and `vercel git connect` | 2–3 | Front-end owner |
 | Clean-clone install not tested | Low | No | Clone into a fresh directory, `npm ci`, run checks | 0.5 | Project owner |
-| No demo video / pitch deck / hosted repo | Low (not requested by brief) | Only if event requires | Record 3–4 min walkthrough; create deck; push repo | 2–3 | Project owner |
+| No demo video / pitch deck | Low (not requested by brief) | Only if event requires | Record 3–4 min walkthrough; create deck | 2–3 | Project owner |
 | Desktop CLS 0.04 not diagnosed | Low | No | Trace layout shift source or leave as within-threshold observation | 0.5 | Front-end owner |
 | Dependency audit not run | Low | No | Run `npm audit` in an environment with registry audit access | 0.25 | Project owner |
 | Public Arc RPC / Iris volatility | Medium | No (handled in UI) | Keep fallback screenshots; retry on stage; re-check before demo | 0.25 | Demo operator |
@@ -210,9 +211,9 @@ No Critical issue remains within the brief's local, read-only scope.
 2. **Broken core functionality:** none known at final run.
 3. **Unverified P0 features:** none within the brief's scope; clean-clone reproducibility and cross-browser/screen-reader checks are the main unverified areas.
 4. **Documentation accuracy:** completed in this pass (README, verification, traceability, readiness reflect final runs; Lighthouse single-run wording corrected).
-5. **Demo and submission packaging:** record walkthrough video, deploy if desired, push repo, then run the submission preflight.
+5. **Demo and submission packaging:** record walkthrough video, create deck, connect automatic GitHub→Vercel deploys, then run the submission preflight.
 6. **Optional improvements:** mobile performance pass, committed Playwright specs + CI, WCAG 1.4.12 check, desktop CLS diagnosis.
 
 ## Readiness verdict
 
-**Ready with known gaps** — for the brief's local, read-only scope. All required functional journeys, failure states, unit tests, production build/dev server, browser checks, scanner and Lighthouse lab runs are complete and recorded, with no known failing required gate. It is **not** ready to submit unchanged to an external hackathon: there is no official rubric, deployed URL, demo video, remote repository, clean-clone reproduction run, or cross-browser/screen-reader verification, and mobile lab performance is below the "good" LCP/TBT thresholds. No claim is made about winning chances or external judging.
+**Ready with known gaps** — for the brief's local, read-only scope, now with a public GitHub repository (https://github.com/vincentofweb3/arcroute) and a live Vercel deployment (https://arcroute-three.vercel.app) that passed anonymous HTTP/API and desktop + 390px browser smoke checks. It is **not** ready to submit unchanged to an external hackathon: there is no official rubric, demo video or drive link, no clean-clone reproduction run, no hosted Lighthouse/CrUX/INP measurement, no cross-browser/screen-reader verification, no committed E2E specs/CI, and mobile local lab performance is below the "good" LCP/TBT thresholds. No claim is made about winning chances or external judging.
