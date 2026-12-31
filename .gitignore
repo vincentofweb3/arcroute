@@ -22,3 +22,6 @@ next-env.d.ts
 *.log
 .DS_Store
 *.tsbuildinfo
+
+# vercel local link metadata
+.vercel
